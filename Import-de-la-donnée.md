@@ -1,7 +1,7 @@
 # Import de la donnée
 
 - [Step-by-step](#step-by-step)
-- [Améliorations possibles](#ameliorations-possibles)
+- [Améliorations possibles](#améliorations-possibles)
 
 ## Step-by-step
 
