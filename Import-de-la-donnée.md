@@ -1,6 +1,6 @@
 # Import de la donnée
 
-- [Step-by-step)(#step-by-step)
+- [Step-by-step](#step-by-step)
 - [Améliorations possibles](#ameliorations-possibles)
 
 ## Step-by-step
@@ -31,7 +31,7 @@
 - S'assurer que les tests passent bien
 - Merger la PR
 
-## Améliorations-possibles
+## Améliorations possibles
 
 1. Eviter l'export depuis Notion + dezip + import du csv dans l'admin
 - Script depuis l'admin qui va chercher toutes les questions depuis Notion ?
