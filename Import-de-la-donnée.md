@@ -1,9 +1,10 @@
 # Import de la donnée
 
-Deux parcours : 
+Il existe actuellement deux parcours : 
 - Questions dans Notion --> csv --> Import dans le Backend/Admin (validation) --> yaml --> Github et déploiement
 - Quiz dans le Backend/Admin --> yaml --> Github et déploiement
 
+**Table des matières**
 - [Questions](#questions)
 - [Quizs](#quizs)
 
