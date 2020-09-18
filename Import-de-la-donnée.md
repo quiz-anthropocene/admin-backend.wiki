@@ -1,9 +1,15 @@
 # Import de la donnée
 
-- [Step-by-step](#step-by-step)
-- [Améliorations possibles](#améliorations-possibles)
+Deux parcours : 
+- Questions dans Notion --> csv --> Import dans le Backend/Admin (validation) --> yaml --> Github et déploiement
+- Quiz dans le Backend/Admin --> yaml --> Github et déploiement
 
-## Step-by-step
+- [Questions](#questions)
+- [Quizs](#quizs)
+
+## Questions
+
+### Step-by-step
 
 1. Notion : s'assurer de l'intégrité de la donnée
 - vérifier qu'il n'y a pas de questions sans id
@@ -26,12 +32,12 @@
 - Si des tags ont été rajoutés, faire de même pour les Tags (en remplacant le fichier `tags.yaml` existant)
 
 6. Git : commit & PR
-- Commiter les modifications de la donnée "Data: update questions (YYYY-MM-DD)"
-- Créer une Pull Request
+- Commiter les modifications de la donnée "Data: update questions" (ou "Data: update questions & tags", etc)
+- Créer une Pull Request "Data: update questions (YYYY-MM-DD)"
 - S'assurer que les tests passent bien
 - Merger la PR
 
-## Améliorations possibles
+### Améliorations possibles
 
 1. Eviter l'export depuis Notion + dezip + import du csv dans l'admin
 - Script depuis l'admin qui va chercher toutes les questions depuis Notion ?
@@ -39,3 +45,7 @@
 2. Eviter de devoir créer manuellement une branche/PR git avec la mise à jour de la donnée
 - Script qui exporte toutes les questions & tags depuis l'admin et créé la PR automatiquement ?
 - 
+
+## Quizs
+
+à documenter
