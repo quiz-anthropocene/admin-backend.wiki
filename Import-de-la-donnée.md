@@ -20,7 +20,7 @@ Il existe actuellement deux parcours :
 - Page Questions > menu "..." (en haut à droite) > Export, sauvegarder en local
 - Extraire le zip pour obtenir le csv
 
-3. KYP Backend : Importer le fichier csv de questions
+3. know-your-planet Backend : Importer le fichier csv de questions
 - Admin > Questions > bouton "Importer" (en haut à droite)
 - Si il y a des erreurs "Tag.DoesNotExist", créer les tags absents (Admin > Tags > bouton "Ajouter"), puis relancer l'import
 - S'assurer aussi que toutes les modifs sont pertinentes
@@ -28,7 +28,7 @@ Il existe actuellement deux parcours :
 
 4. Git : créer une nouvelle branche `data-update-YYYY-MM-DD`
 
-5. KYP Backend : Exporter la donnée au format YAML
+5. know-your-planet Backend : Exporter la donnée au format YAML
 - Admin > Questions > Action : Export All (YAML) > Envoyer. Sauvegarder dans le dossier `/data` du repo, en remplacant le fichier `questions.yaml` existant
 - Si des tags ont été rajoutés, faire de même pour les Tags (en remplacant le fichier `tags.yaml` existant)
 
@@ -37,6 +37,8 @@ Il existe actuellement deux parcours :
 - Créer une Pull Request "Data: update questions (YYYY-MM-DD)"
 - S'assurer que les tests passent bien
 - Merger la PR
+
+Les nouvelles questions apparaitront maintenant dans l'application 🎉 
 
 ### Améliorations possibles
 
@@ -49,4 +51,19 @@ Il existe actuellement deux parcours :
 
 ## Quizs
 
-à documenter
+1. know-your-planet Backend : Créer ou modifier les quizs
+- Admin > Quizs
+- Un quiz n'est pas publié si la case "publish" n'est pas cochée
+- Un quiz avec la case "publish" cochée doit contenir uniquement des questions au status "Validée" (une erreur s'affichera sinon)
+
+2. know-your-planet Backend : Exporter la donnée au format YAML
+- Admin > Quizs > Action : Export All (YAML) > Envoyer. Sauvegarder dans le dossier `/data` du repo, en remplacant le fichier `quizzes.yaml` existant
+- Si des tags ont été rajoutés, faire de même pour les Tags (en remplacant le fichier `tags.yaml` existant)
+
+3. Git : commit & PR
+- Commiter les modifications de la donnée "Data: update quizzes" (ou "Data: update quizzes & tags", etc)
+- Créer une Pull Request "Data: update quizzes (YYYY-MM-DD)"
+- S'assurer que les tests passent bien
+- Merger la PR
+
+Les nouveaux quizs apparaitront maintenant dans l'application 🎉 
