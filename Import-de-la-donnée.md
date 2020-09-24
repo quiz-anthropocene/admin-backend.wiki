@@ -5,10 +5,11 @@ Il existe actuellement deux parcours :
 - Quiz dans le Backend/Admin --> yaml --> Github et déploiement
 
 **Table des matières**
-- [Questions](#questions)
-- [Quizs](#quizs)
+- [Import des questions](#import-des-questions)
+- [Import des quizs](#import-des-quizs)
+- [Tips](#tips)
 
-## Questions
+## Import des questions
 
 ### Step-by-step
 
@@ -49,7 +50,7 @@ Les nouvelles questions apparaitront maintenant dans l'application 🎉
 - Script qui exporte toutes les questions & tags depuis l'admin et créé la PR automatiquement ?
 - 
 
-## Quizs
+## Import des quizs
 
 1. know-your-planet Backend : Créer ou modifier les quizs
 - Admin > Quizs
@@ -67,3 +68,12 @@ Les nouvelles questions apparaitront maintenant dans l'application 🎉
 - Merger la PR
 
 Les nouveaux quizs apparaitront maintenant dans l'application 🎉 
+
+## Tips
+
+### Comment exporter au format YAML
+
+1. Aller sur le modèle que vous souhaitez exporter (Question, Tag, Quiz, Glossaire, ...)
+2. Cocher au moins un des elements
+3. Dans le menu du haut, Action > "Export All (YAML)" > choisir le dossier /data du repo, et overwrite le fichier correspondant existant
+4. L'export se fera au format YAML, avec les elements ordonnés par id
