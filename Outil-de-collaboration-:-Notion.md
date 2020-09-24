@@ -27,6 +27,6 @@ notion_questions_table = utilities_notion.get_questions_table()
 notion_questions_rows_filtered = notion_questions_table.collection.get_rows(search=tag_to_delete)
 
 for row in notion_questions_rows_filtered:
-    if tag_to_delete in row.tags:
+    if tag_to_delete in row.get_property("tags"):
         row.tags = row.tags.remove(tag_to_delete)
 ```
