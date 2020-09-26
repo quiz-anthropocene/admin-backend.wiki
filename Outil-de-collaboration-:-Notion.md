@@ -29,6 +29,44 @@ notion_questions_rows_filtered = notion_questions_table.collection.get_rows(sear
 notion_questions_list = sorted(notion_questions_list, key=lambda question: question.get_property("id") or 0)
 
 for row in notion_questions_rows_filtered:
+    print(row.get_property("id"), row.get_property("tags"))
     if tag_to_delete in row.get_property("tags"):
         row.tags = row.tags.remove(tag_to_delete)
+```
+
+#### Manage markdown links
+
+Notion returns links in markdown format : 
+- fields : `answer_explanation` and `answer_extra_info`
+- example : `- Pour le Samalas, [http://www.ipgp.fr/fr/eruption-volcan-samalas-1257](http://www.ipgp.fr/fr/eruption-volcan-samalas-1257)`
+
+##### Option 1 (old)
+
+```
+import markdown
+from bs4 import BeautifulSoup
+
+notion_questions_table = utilities_notion.get_questions_table()
+notion_questions_rows_filtered = notion_questions_table.collection.get_rows(search="filter")
+
+input = notion_questions_rows_filtered[0].get_property("answer_explanation")
+
+if "http" in input:
+    html = markdown.markdown(input)
+    soup = BeautifulSoup(html, "html.parser")
+    input_cleaned = soup.get_text()
+```
+
+But there are side effects, like removing list formatting
+
+##### Option 2
+
+https://stackoverflow.com/a/53980235
+
+```
+notion_questions_table = utilities_notion.get_questions_table()
+notion_questions_rows_filtered = notion_questions_table.collection.get_rows(search="filter")
+
+input = notion_questions_rows_filtered[0].get_property("answer_explanation")
+input_cleaned = re.sub(r"\[(.+)\]\(.+\)", r"\1", input)
 ```
