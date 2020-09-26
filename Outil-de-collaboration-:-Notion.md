@@ -61,7 +61,8 @@ But there are side effects, like removing list formatting
 
 ##### Option 2
 
-https://stackoverflow.com/a/53980235
+- https://stackoverflow.com/a/32382747
+- https://stackoverflow.com/a/53980235 (doesn't work when multiple links)
 
 ```
 notion_questions_table = utilities_notion.get_questions_table()
