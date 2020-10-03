@@ -1,8 +1,8 @@
 # Import de la donnée
 
 Il existe actuellement deux parcours : 
-- Questions dans Notion --> bouton (script) --> Import dans le Backend/Admin (validation) --> yaml --> Github et déploiement
-- Quiz dans le Backend/Admin --> yaml --> Github et déploiement
+- Questions dans Notion --> bouton d'import (script) --> Import dans le Backend/Admin (validation) --> bouton d'export (script) --> Github et déploiement
+- Quiz dans le Backend/Admin --> bouton d'export (script) --> Github et déploiement
 
 **Table des matières**
 - [Import des questions depuis Notion](#import-des-questions-depuis-notion)
@@ -12,7 +12,7 @@ Il existe actuellement deux parcours :
 ## Import des questions depuis Notion
 
 ```
-Questions dans Notion --> bouton (script) --> Import dans le Backend/Admin (validation) --> yaml --> Github et déploiement
+Questions dans Notion --> bouton d'import (script) --> Import dans le Backend/Admin (validation)
 ```
 
 ### Step-by-step
@@ -24,16 +24,9 @@ Questions dans Notion --> bouton (script) --> Import dans le Backend/Admin (vali
 2. know-your-planet Backend : Importer les questions
 - Admin > Questions > boutons "Lancer l'import" (en haut à gauche)
 - Cette étape est divisée en plusieurs boutons car l'import peut prendre du temps et faire planter l'application
-- Si il y a des erreurs, elles seront affichées plus bas. Les questions ayant des erreurs n'ont pas été importés. Donc il faut réparer les erreurs puis relancer l'import
+- Si il y a des erreurs, elles seront affichées en dessous. Les questions ayant des erreurs n'ont pas été importés. Donc il faut réparer les erreurs dans puis relancer l'import
   - Si par exemple des tags sont manquants, il faut les créer (Admin > Tags > bouton "Ajouter")
-
-### Améliorations possibles
-
-1. Eviter l'export depuis Notion + dezip + import du csv dans l'admin
-- Script depuis l'admin qui va chercher toutes les questions depuis Notion ?
-
-2. Eviter de devoir créer manuellement une branche/PR git avec la mise à jour de la donnée
-- Script qui exporte toutes les questions & tags depuis l'admin et créé la PR automatiquement ?
+  - Si c'est des erreurs liés au contenu (une url mal formattée), il faut les réparer dans Notion
 
 ### Ancienne méthode d'import
 
@@ -52,16 +45,31 @@ Questions dans Notion --> bouton (script) --> Import dans le Backend/Admin (vali
 ## Export des questions et des quizs vers l'application
 
 ```
-Questions/Quizs/Tags dans le Backend/Admin --> yaml --> Github et déploiement
+Questions/Quizs/Tags dans le Backend/Admin --> bouton d'export (script) --> Github et déploiement
 ```
-
-vidéo explicative [ici](https://streamable.com/aybt7a)
 
 1. know-your-planet Backend : Créer ou modifier les quizs à partir des questions
 - Admin > Quizs
 - Un quiz n'est pas publié si la case "publish" n'est pas cochée
 - Un quiz avec la case "publish" cochée doit contenir uniquement des questions au status "Validée" (une erreur s'affichera sinon)
 - Ne pas modifier les questions dans l'Admin. Les modifier dans Notion, et refaire un import.
+
+2. know-your-planet Backend : Exporter la donnée au format YAML
+- page Admin principale > bouton "Lancer l'export de la donnée"
+- les questions, quizzes et tags seront exportés au format YAML
+- Une PR sera ouverte sur Github avec les modifications. L'url apparaitra en dessous du bouton
+
+3. Merger la PR
+- Si il n'y a pas d'erreurs, un bot "automerge" se chargera de merger automatiquement la PR
+- Si il y a des erreurs, Raphael jetera un oeil et fixera.
+
+Une fois la PR mergée, l'application sera automatiquement re-deployée. Les nouvelles questions & quizs apparaitront alors dans l'application 🎉 
+
+### Ancienne méthode d'import
+
+vidéo explicative [ici](https://streamable.com/aybt7a)
+
+1. idem
 
 2. know-your-planet Backend : Exporter la donnée au format YAML
 - Admin > Questions > Action : Export All (YAML) > Envoyer. Sauvegarder dans le dossier `/data` du repo, en remplacant le fichier `questions.yaml` existant
