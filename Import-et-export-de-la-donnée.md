@@ -2,7 +2,11 @@
 
 Il existe actuellement deux parcours : 
 - Questions dans Notion --> bouton d'import (script) --> Import dans le Backend/Admin (validation) --> bouton d'export (script) --> Github et déploiement
-- Quiz dans le Backend/Admin --> bouton d'export (script) --> Github et déploiement
+- Questions/Quizs/Tags dans le Backend/Admin --> bouton d'export (script) --> Github et déploiement
+
+Important : 
+- Les questions se créent/modifient dans Notion
+- Les quizzes se créent/modifient dans le Backend
 
 **Table des matières**
 - [Import des questions depuis Notion](#import-des-questions-depuis-notion)
