@@ -12,6 +12,7 @@ Important :
 - [Import des questions depuis Notion](#import-des-questions-depuis-notion)
 - [Export des questions et des quizs vers l'application](#export-des-questions-et-des-quizs-vers-lapplication)
 - [Tips](#tips)
+- [Ancien workflow](#ancien-workflow)
 
 ## Import des questions depuis Notion
 
@@ -32,19 +33,9 @@ Questions dans Notion --> bouton d'import (script) --> Import dans le Backend/Ad
   - Si par exemple des tags sont manquants, il faut les créer (Admin > Tags > bouton "Ajouter")
   - Si c'est des erreurs liés au contenu (une url mal formattée), il faut les réparer dans Notion
 
-### Ancienne méthode d'import
+### Screenshot
 
-1. idem
-
-2. Notion : Exporter les questions
-- Page Questions > menu "..." (en haut à droite) > Export, sauvegarder en local
-- Extraire le zip pour obtenir le csv
-
-3. know-your-planet Backend : Importer le fichier csv de questions
-- Admin > Questions > bouton "Importer" (en haut à droite)
-- Si il y a des erreurs "Tag.DoesNotExist", créer les tags absents (Admin > Tags > bouton "Ajouter"), puis relancer l'import
-- S'assurer aussi que toutes les modifs sont pertinentes
-- Si l'import n'affiche pas d'erreur, cliquer sur le bouton "Confirmer l'importation"
+<img width="916" alt="Screenshot 2020-11-10 at 21 44 19" src="https://user-images.githubusercontent.com/7147385/98731390-fc05ac80-239d-11eb-9311-2dfb32753ee1.png">
 
 ## Export des questions et des quizs vers l'application
 
@@ -69,11 +60,40 @@ Questions/Quizs/Tags dans le Backend/Admin --> bouton d'export (script) --> Gith
 
 Une fois la PR mergée, l'application sera automatiquement re-deployée. Les nouvelles questions & quizs apparaitront alors dans l'application 🎉 
 
+### Screenshot
+
+<img width="616" alt="Screenshot 2020-11-10 at 21 46 11" src="https://user-images.githubusercontent.com/7147385/98731565-3111ff00-239e-11eb-91bd-d31d82ff3a71.png">
+
+## Tips
+
+### Comment exporter au format YAML
+
+1. Aller sur le modèle que vous souhaitez exporter (Question, Tag, Quiz, Glossaire, ...)
+2. Cocher au moins un des elements
+3. Dans le menu du haut, Action > "Export All (YAML)" > choisir le dossier /data du repo, et overwrite le fichier correspondant existant
+4. L'export se fera au format YAML, avec les elements ordonnés par id
+
+## Ancien workflow
+
+### Ancienne méthode d'import
+
+1. idem au 1. de la méthode d'import actuelle
+
+2. Notion : Exporter les questions
+- Page Questions > menu "..." (en haut à droite) > Export, sauvegarder en local
+- Extraire le zip pour obtenir le csv
+
+3. know-your-planet Backend : Importer le fichier csv de questions
+- Admin > Questions > bouton "Importer" (en haut à droite)
+- Si il y a des erreurs "Tag.DoesNotExist", créer les tags absents (Admin > Tags > bouton "Ajouter"), puis relancer l'import
+- S'assurer aussi que toutes les modifs sont pertinentes
+- Si l'import n'affiche pas d'erreur, cliquer sur le bouton "Confirmer l'importation"
+
 ### Ancienne méthode d'import
 
 vidéo explicative [ici](https://streamable.com/aybt7a)
 
-1. idem
+1. idem au 1. de la méthode d'export actuelle
 
 2. know-your-planet Backend : Exporter la donnée au format YAML
 - Admin > Questions > Action : Export All (YAML) > Envoyer. Sauvegarder dans le dossier `/data` du repo, en remplacant le fichier `questions.yaml` existant
@@ -88,12 +108,3 @@ vidéo explicative [ici](https://streamable.com/aybt7a)
 - Merger la PR
 
 Les nouvelles questions & quizs apparaitront maintenant dans l'application 🎉 
-
-## Tips
-
-### Comment exporter au format YAML
-
-1. Aller sur le modèle que vous souhaitez exporter (Question, Tag, Quiz, Glossaire, ...)
-2. Cocher au moins un des elements
-3. Dans le menu du haut, Action > "Export All (YAML)" > choisir le dossier /data du repo, et overwrite le fichier correspondant existant
-4. L'export se fera au format YAML, avec les elements ordonnés par id
